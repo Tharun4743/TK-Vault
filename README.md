@@ -64,14 +64,14 @@ Institutional teams handling confidential financial, legal, defense, and academi
 
 ```mermaid
 graph TD
-    UI["React 19 + TypeScript Workspace (:5173)"] -->|"REST Upload & History"| API["Spring Boot 3.3.0 Core Gateway (:8080)"]
-    UI <-->|"Real-Time Token Stream (/ws/chat)"| WS["ChatWebSocketHandler"]
+    UI["React 19 + TypeScript Workspace (:5173)"] -->|REST Upload and History| API["Spring Boot 3.3.0 Core Gateway (:8080)"]
+    UI <-->|Real-Time Token Stream (/ws/chat)| WS["ChatWebSocketHandler"]
     API --> Parser["Apache PDFBox / POI + AsyncDocumentProcessor"]
     Parser --> BM25["Java Okapi BM25 Inverted Index (In-Memory)"]
     Parser --> DB[("Local SQLite Database (data/tkvault.db)")]
     WS <--> BM25
     WS <--> DB
-    WS -->|"Loopback HTTP /generate"| AI["Python FastAPI + PyTorch Scratch Transformer (:5000)"]
+    WS -->|Loopback HTTP /generate| AI["Python FastAPI + PyTorch Scratch Transformer (:5000)"]
 ```
 
 | System Subsystem | Technologies Used | Functional Purpose |
